@@ -34,6 +34,8 @@ npm run preview
 
 The homepage is in English at `/`. The former `/zh/` address redirects to it. The homepage works without JavaScript, and the CV link then opens the English PDF directly.
 
+Keep `public/_astro/HomePage.DMT2X0wD.css` available for cached copies of the former homepage. It is the stylesheet referenced by the last bilingual release.
+
 Email, Xiaohongshu, and WeChat appear alongside the biography links and are configured in `_config.yml`. Email and WeChat open matching popovers with copy actions. The biography is justified, and mobile layouts use one shared content column for the portrait, biography, links, and publications.
 
 Click a publication figure to bring it forward as a frameless image. Its curved motion and perceptual scale ease smoothly into place; closing follows the path back to the thumbnail. Stable scrollbar space prevents the page from shifting at either end. The transition respects image letterboxing, can be interrupted, and restores focus after closing. Available demo videos play silently on mouse hover and stop on exit; touch devices have an explicit play button. The preview dialog supports Escape, backdrop dismissal, native video controls, and focus restoration. Video files load only after interaction, and automatic previews respect reduced-motion and data-saving preferences. Without JavaScript, the links open the original image or video.

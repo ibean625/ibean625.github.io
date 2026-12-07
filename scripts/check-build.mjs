@@ -13,6 +13,7 @@ assert.ok(html.includes('data-src="/assets/cv/previews/en.webp"'), `${path}: Eng
 await access(new URL('assets/cv/previews/en.webp', root));
 const oldHome = await readFile(new URL('zh/index.html', root), 'utf8');
 assert.ok(oldHome.includes('content="0;url=/"') && oldHome.includes('content="noindex"'), 'Old Chinese homepage redirects to English');
+await access(new URL('_astro/HomePage.DMT2X0wD.css', root));
 await assert.rejects(access(new URL('assets/cv/zh/chenxi_han_cv_zh.pdf', root)), { code: 'ENOENT' });
 await assert.rejects(access(new URL('assets/cv/previews/zh.webp', root)), { code: 'ENOENT' });
 assert.ok(html.includes('arXiv'), `${path}: correct PRIOR status`);
