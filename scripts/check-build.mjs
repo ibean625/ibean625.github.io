@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../dist/', import.meta.url);
-for (const [path, lang, text] of [['index.html', 'en', 'manipulation models'], ['zh/index.html', 'zh-CN', '操作模型']]) {
+for (const [path, lang, text] of [['index.html', 'en', 'embodied intelligence'], ['zh/index.html', 'zh-CN', '具身智能']]) {
   const html = await readFile(new URL(path, root), 'utf8');
   assert.ok(html.includes(`lang="${lang}"`), `${path}: correct language`);
   assert.ok(html.includes(text), `${path}: translated content`);
