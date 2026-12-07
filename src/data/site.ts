@@ -108,7 +108,7 @@ export const copy = {
     schoolUrl: 'https://www.tsinghua.edu.cn/en/',
     founder: 'Co-founder of',
     vision: 'Robots that act more precisely, work faster, and keep learning.',
-    bio: 'Hi there! I’m Chenxi Han, a master’s student in artificial intelligence at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>. I co-founded <a href="https://www.zerith.com/">ZERITH</a>, and my research focuses on embodied intelligence. I want robots to act more precisely and quickly in the real world and keep improving through learning.',
+    bio: 'Hi there! I’m Chenxi Han, a master’s student in artificial intelligence and an incoming Ph.D. student at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>. I co-founded <a href="https://www.zerith.com/">ZERITH</a>, and my research focuses on embodied intelligence. I want robots to act more precisely and quickly in the real world and keep improving through learning.',
     interests: ['Embodied intelligence'],
     interestsLabel: 'Research interests',
     portraitAlt: 'Chenxi Han',
