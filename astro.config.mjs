@@ -6,11 +6,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  redirects: { '/zh': '/' },
   integrations: [sitemap({
-    filter: page => !page.includes('/letter-receipt/'),
-    i18n: {
-      defaultLocale: 'en',
-      locales: { en: 'en', zh: 'zh-CN' },
-    },
+    filter: page => !['/zh/', '/letter-receipt/'].includes(new URL(page).pathname),
   })],
 });

@@ -6,7 +6,7 @@ interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale].messageForm;
 const action = `https://formsubmit.co/${profile.messageFormId}`;
-const formUrl = `${profile.url}${locale === 'zh' ? '/zh/' : '/'}#message`;
+const formUrl = `${profile.url}/#message`;
 ---
 <a id="message" class="message-launcher" href={`mailto:${profile.email}`} data-open-message aria-haspopup="dialog" aria-controls="message-dialog" aria-label={t.open} aria-describedby="message-invitation"><span class="message-launcher-icon"><LetterEnvelope /></span><span class="message-launcher-label">{t.open}</span><span id="message-invitation" class="message-hint" role="tooltip">{t.invitation}</span></a>
 <dialog id="message-dialog" class="message-dialog" aria-labelledby="message-title" aria-describedby="message-privacy" data-phase="closed">

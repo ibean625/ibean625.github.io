@@ -1,13 +1,9 @@
 ---
 import '../styles/scholarly.css';
 import Icon from '../components/Icon.astro';
-import { copy, profile, type Locale } from '../data/site';
-interface Props { locale: Locale; }
-const { locale } = Astro.props;
-const t = copy[locale];
-const displayName = locale === 'zh' ? profile.chineseName : profile.name;
-const base = locale === 'zh' ? '/zh/' : '/';
-const canonical = new URL(base, profile.url).href;
+import { copy, profile } from '../data/site';
+const t = copy.en;
+const canonical = new URL('/', profile.url).href;
 const structuredData = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -22,7 +18,7 @@ const structuredData = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang={t.lang} data-locale={locale}>
+<html lang={t.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,27 +26,19 @@ const structuredData = JSON.stringify({
     <meta name="theme-color" content="#fbfaf6" />
     <title>{t.title}</title>
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={`${profile.url}/`} />
-    <link rel="alternate" hreflang="zh-CN" href={`${profile.url}/zh/`} />
-    <link rel="alternate" hreflang="x-default" href={`${profile.url}/`} />
     <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${profile.url}/assets/img/avatar.webp`} />
-    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" is:inline set:html={structuredData} />
     <script is:inline>
       (() => {
         let theme;
-        try {
-          theme = localStorage.getItem('site-theme');
-          if (location.pathname === '/' && localStorage.getItem('site-language') === 'zh') {
-            location.replace('/zh/' + location.search + location.hash);
-          }
-        } catch {}
+        try { theme = localStorage.getItem('site-theme'); } catch {}
         const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();
@@ -63,16 +51,11 @@ const structuredData = JSON.stringify({
     <a class="skip-link" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="header-inner container">
-        <a class="wordmark" href={base} aria-label={`${displayName} — ${locale === 'zh' ? '首页' : 'Home'}`}>{displayName}<span class="wordmark-dot">.</span></a>
-        <nav id="main-nav" class="main-nav" aria-label={locale === 'zh' ? '主导航' : 'Main navigation'}>
-          {Object.entries(t.nav).map(([id, label]) => <a href={`${base}#${id}`} data-nav={id}>{label}</a>)}
+        <a class="wordmark" href="/" aria-label={`${profile.name} — Home`}>{profile.name}<span class="wordmark-dot">.</span></a>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          {Object.entries(t.nav).map(([id, label]) => <a href={`/#${id}`} data-nav={id}>{label}</a>)}
         </nav>
         <div class="header-tools">
-          <div class="language-switch" role="group" aria-label={t.language}>
-            <a href="/" lang="en" hreflang="en" data-language="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-            <span aria-hidden="true">/</span>
-            <a href="/zh/" lang="zh-CN" hreflang="zh-CN" data-language="zh" aria-current={locale === 'zh' ? 'page' : undefined}>中文</a>
-          </div>
           <button class="icon-button theme-toggle" type="button" aria-label={t.themeDark} data-dark-label={t.themeDark} data-light-label={t.themeLight}>
             <Icon name="moon" class="moon-icon" /><Icon name="sun" class="sun-icon" />
           </button>
@@ -81,7 +64,7 @@ const structuredData = JSON.stringify({
     </header>
     <main id="main" class="container"><slot /></main>
     <footer class="site-footer container">
-      <span>© {new Date().getFullYear()} {displayName}</span>
+      <span>© {new Date().getFullYear()} {profile.name}</span>
       <span class="footer-note">{t.footer}</span>
       <a href="#about" class="back-top" aria-label={t.backTop}><Icon name="up" /></a>
     </footer>
@@ -104,12 +87,6 @@ const structuredData = JSON.stringify({
         let stored;
         try { stored = localStorage.getItem('site-theme'); } catch {}
         if (!stored) { root.dataset.theme = event.matches ? 'dark' : 'light'; syncThemeLabel(); }
-      });
-      document.querySelectorAll<HTMLAnchorElement>('[data-language]').forEach(link => {
-        link.addEventListener('click', () => {
-          try { localStorage.setItem('site-language', link.dataset.language ?? 'en'); } catch {}
-          link.hash = location.hash;
-        });
       });
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {

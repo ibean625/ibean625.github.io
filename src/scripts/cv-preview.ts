@@ -1,15 +1,11 @@
-type CvLanguage = 'en' | 'zh';
-type CvSource = { image: string; pdf: string; width: number; height: number };
-
 function setupCvPreview() {
   const dialog = document.querySelector<HTMLDialogElement>('#cv-dialog');
   const image = document.querySelector<HTMLImageElement>('#cv-page');
   const scroll = document.querySelector<HTMLElement>('.cv-scroll');
   const status = document.querySelector<HTMLElement>('[data-cv-status]');
-  const original = document.querySelector<HTMLAnchorElement>('[data-cv-original]');
   const scale = document.querySelector<HTMLElement>('[data-cv-scale]');
-  if (!dialog || !image || !scroll || !status || !original || !scale) return;
-  const sources: Record<CvLanguage, CvSource> = JSON.parse(dialog.dataset.cvSources ?? '{}');
+  const source = image?.dataset.src;
+  if (!dialog || !image || !scroll || !status || !scale || !source) return;
   let zoom = 1;
   let returnFocus: HTMLElement | undefined;
   let previousOverflow = '';
@@ -27,25 +23,6 @@ function setupCvPreview() {
     if (plus) plus.disabled = zoom >= 3;
     scroll!.scrollLeft = preservePosition ? left : 0;
     scroll!.scrollTop = preservePosition ? top : 0;
-  }
-
-  function showLanguage(language: CvLanguage) {
-    const source = sources[language];
-    if (!source) return;
-    dialog!.dataset.cvLanguage = language;
-    dialog!.querySelectorAll<HTMLButtonElement>('[data-cv-language]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.cvLanguage === language));
-    });
-    image!.hidden = true;
-    status!.hidden = false;
-    status!.textContent = status!.dataset.loading ?? '';
-    scroll!.setAttribute('aria-busy', 'true');
-    image!.width = source.width;
-    image!.height = source.height;
-    image!.alt = language === 'zh' ? '韩晨曦的中文简历' : 'Chenxi Han’s curriculum vitae';
-    original!.href = source.pdf;
-    setZoom(1, false);
-    image!.src = source.image;
   }
 
   image.addEventListener('load', () => {
@@ -66,11 +43,12 @@ function setupCvPreview() {
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       dialog.showModal();
-      showLanguage(dialog.dataset.defaultLanguage === 'zh' ? 'zh' : 'en');
+      status.hidden = false;
+      status.textContent = status.dataset.loading ?? '';
+      scroll.setAttribute('aria-busy', 'true');
+      setZoom(1, false);
+      image.src = source;
     });
-  });
-  dialog.querySelectorAll<HTMLButtonElement>('[data-cv-language]').forEach(button => {
-    button.addEventListener('click', () => showLanguage(button.dataset.cvLanguage === 'zh' ? 'zh' : 'en'));
   });
   dialog.querySelectorAll<HTMLButtonElement>('[data-cv-zoom]').forEach(button => {
     button.addEventListener('click', () => {

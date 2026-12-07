@@ -33,7 +33,7 @@ export const profile = {
   twitter: config.twitter as string,
   rednote: config.rednote as string,
   messageFormId: (config.message_form_id || config.email) as string,
-  cv: { en: `/${config.cv_en_link}`, zh: `/${config.cv_zh_link}` },
+  cv: `/${config.cv_en_link}`,
 };
 
 export const copy = {

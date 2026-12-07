@@ -8,9 +8,9 @@ import { copy, profile, publications, type Locale } from '../data/site';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
-const cv = profile.cv[locale];
+const cv = profile.cv;
 ---
-<Layout locale={locale}>
+<Layout>
   <section class="hero" id="about" aria-labelledby="hero-title">
     <div class="hero-identity">
       <h1 id="hero-title">{locale === 'zh' ? profile.chineseName : profile.name}</h1>
@@ -71,7 +71,7 @@ const cv = profile.cv[locale];
       ))}
     </ol>
   </section>
-  <CvPreview locale={locale} />
+  <CvPreview />
   <dialog class="media-dialog" id="media-dialog" aria-labelledby="media-dialog-title" data-state="closed">
     <div class="media-flight-layer" aria-hidden="true"></div>
     <div class="media-dialog-panel">

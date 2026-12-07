@@ -1,6 +1,6 @@
 # Chenxi Han · Academic website
 
-Bilingual academic homepage for Chenxi Han (韩晨曦), a Ph.D. student at Tsinghua University and co-founder of ZERITH. Built with Astro, with an editorial design adapted from [Scholar Pages](https://github.com/jxpeng98/astro-theme-scholars).
+Academic homepage for Chenxi Han (韩晨曦), a master’s student and incoming Ph.D. student at Tsinghua University and co-founder of ZERITH. Built with Astro, with an editorial design adapted from [Scholar Pages](https://github.com/jxpeng98/astro-theme-scholars).
 
 ## Local development
 
@@ -18,28 +18,27 @@ npm run verify
 npm run preview
 ```
 
-`verify` checks Astro/TypeScript, builds both languages, and validates local links, public assets, and publication status. Production output is written to `dist/`.
+`verify` checks Astro/TypeScript, builds the site, and validates local links, public assets, and publication status. Production output is written to `dist/`.
 
 ## Content
 
 | Content | Source |
 | --- | --- |
-| English and Chinese copy, research summaries, education, experience, honors | `src/data/site.ts` |
+| Homepage copy and research summaries | `src/data/site.ts` |
 | Publication titles, authors, venues, paper and project links | `_data/publications.yml` |
-| Email, social profiles, English and Chinese CV paths | `_config.yml` |
+| Email, social profiles, and CV path | `_config.yml` |
 | Page sections | `src/components/HomePage.astro` |
-| Navigation, language preference, theme switch, metadata | `src/layouts/Layout.astro` |
+| Navigation, theme switch, metadata | `src/layouts/Layout.astro` |
 | Colors, typography, and responsive layouts | `src/styles/scholarly.css` |
 | English CV source and PDF | `assets/cv/chenxi_han_cv.tex` and `assets/cv/chenxi_han_cv.pdf` |
-| Chinese CV source and PDF | `assets/cv/zh/chenxi_han_cv_zh.docx` and `assets/cv/zh/chenxi_han_cv_zh.pdf` |
 
-The English homepage is `/`; the Chinese homepage is `/zh/`. Language links preserve the current section and save the preference locally. Theme selection also persists, with the system preference used initially. Both pages remain readable and navigable without JavaScript.
+The homepage is in English at `/`. The former `/zh/` address redirects to it. The homepage works without JavaScript, and the CV link then opens the English PDF directly.
 
 Email, Xiaohongshu, and WeChat appear alongside the biography links and are configured in `_config.yml`. Email and WeChat open matching popovers with copy actions. The biography is justified, and mobile layouts use one shared content column for the portrait, biography, links, and publications.
 
 Click a publication figure to bring it forward as a frameless image. Its curved motion and perceptual scale ease smoothly into place; closing follows the path back to the thumbnail. Stable scrollbar space prevents the page from shifting at either end. The transition respects image letterboxing, can be interrupted, and restores focus after closing. Available demo videos play silently on mouse hover and stop on exit; touch devices have an explicit play button. The preview dialog supports Escape, backdrop dismissal, native video controls, and focus restoration. Video files load only after interaction, and automatic previews respect reduced-motion and data-saving preferences. Without JavaScript, the links open the original image or video.
 
-The CV link opens a page preview inside the website, with English/Chinese selection and zoom controls. The preview images are rendered from the original PDFs and checked against their source hashes during every build. After changing either PDF, run `npm run cv:previews` (requires Poppler's `pdfinfo` and `pdftoppm`) and commit `assets/cv/previews/` with the updated CV. `PDFINFO` and `PDFTOPPM` can point to specific executable paths.
+The CV link opens the English CV preview with zoom controls. The build checks that the preview matches the PDF. After updating the PDF, run `npm run cv:previews` (requires Poppler's `pdfinfo` and `pdftoppm`) and commit `assets/cv/previews/` with the updated CV. `PDFINFO` and `PDFTOPPM` can point to specific executable paths.
 
 The envelope beside the biography links unfolds directly into a writing surface with two required fields: contact details and a message. The same form stays inside that envelope; there is no separate paper-to-envelope swap. Opening uses one continuous timeline: the icon approaches as a closed landscape envelope, then its folds and writing surface unfold together with a gentle deceleration. Submitting folds and flies the envelope immediately, while the network request proceeds independently. A pending panel shows the current state and allows the visitor to stop waiting. Only a positive provider response shows the delivery receipt and clears the draft. A few translucent heart bubbles drift quietly above the thank-you card after confirmed delivery. They leave the text unobstructed, do not dim the backdrop, and stop on close, resize, tab hiding or reduced-motion preference. Animation watchdogs, interruption handling and reduced-motion support keep paused mobile timelines from blocking network state.
 
