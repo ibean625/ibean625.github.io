@@ -14,7 +14,11 @@ const cv = profile.cv[locale];
   <section class="hero" id="about" aria-labelledby="hero-title">
     <div class="hero-identity">
       <h1 id="hero-title">{locale === 'zh' ? profile.chineseName : profile.name}</h1>
-      <p class="affiliation"><a href={t.schoolUrl} target="_blank" rel="noopener noreferrer">{t.school}</a><span class="affiliation-role">{t.role}</span></p>
+      <p class="affiliation">
+        <a href={t.schoolUrl} target="_blank" rel="noopener noreferrer">{t.school}</a>
+        <span class="affiliation-role">{t.role}</span>
+        <span class="affiliation-role">{t.incomingPhd}</span>
+      </p>
     </div>
     <figure class="portrait">
       <div class="portrait-frame"><img src="/assets/img/avatar.webp" width="400" height="500" alt={t.portraitAlt} fetchpriority="high" /></div>
