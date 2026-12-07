@@ -2,14 +2,14 @@
   "en": {
     "pdf": "cv/chenxi_han_cv.pdf",
     "image": "cv/previews/en.webp",
-    "sha256": "cf1347fd6cd2ca524d366bd753c1f8a5fce68ae552b9aa46cb1d8d3533b3c022",
+    "sha256": "2eb3c1e41f59b185b7480d650396c42257e969a6db9f8228a68716506cfb68c8",
     "width": 1654,
     "height": 2339
   },
   "zh": {
     "pdf": "cv/zh/chenxi_han_cv_zh.pdf",
     "image": "cv/previews/zh.webp",
-    "sha256": "05686fab46dc024d1bc518d6eb16a240f5916d46d26122d150dbc5516672aede",
+    "sha256": "4b4a6bf8f0fd4d7ce4b09183040099e622cc736a0debe2bebb2f47bc47bb9fe1",
     "width": 1709,
     "height": 2417
   }

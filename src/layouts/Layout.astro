@@ -17,7 +17,7 @@ const structuredData = JSON.stringify({
     '@type': 'Person', name: profile.name, alternateName: profile.chineseName,
     description: t.description, jobTitle: 'Co-founder of ZERITH',
     url: profile.url, image: `${profile.url}/assets/img/avatar.webp`,
-    sameAs: [profile.scholar, profile.github, profile.twitter],
+    sameAs: [profile.scholar, profile.twitter],
   },
 }).replace(/</g, '\\u003c');
 ---

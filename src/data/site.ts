@@ -40,7 +40,7 @@ export const copy = {
   en: {
     lang: 'en',
     title: 'Chenxi Han · Embodied Intelligence',
-    description: 'Chenxi Han is a master’s student at Tsinghua University and will start a Ph.D. there in September 2027. He co-founded ZERITH and works on embodied intelligence.',
+    description: 'Chenxi Han is a master’s student in artificial intelligence at Tsinghua University, a co-founder of ZERITH, and a researcher in embodied intelligence.',
     skip: 'Skip to content',
     nav: { about: 'About', publications: 'Publications' },
     messageForm: {
@@ -108,7 +108,7 @@ export const copy = {
     schoolUrl: 'https://www.tsinghua.edu.cn/en/',
     founder: 'Co-founder of',
     vision: 'Robots that act more precisely, work faster, and keep learning.',
-    bio: 'Hi there! I’m Chenxi Han, a master’s student at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>. I’ll start my Ph.D. there in September 2027. I co-founded <a href="https://www.zerith.com/">ZERITH</a>, and my research focuses on embodied intelligence. I want robots to act more precisely and quickly in the real world and keep improving through learning.',
+    bio: 'Hi there! I’m Chenxi Han, a master’s student in artificial intelligence at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>. I co-founded <a href="https://www.zerith.com/">ZERITH</a>, and my research focuses on embodied intelligence. I want robots to act more precisely and quickly in the real world and keep improving through learning.',
     interests: ['Embodied intelligence'],
     interestsLabel: 'Research interests',
     portraitAlt: 'Chenxi Han',
@@ -152,7 +152,7 @@ export const copy = {
   zh: {
     lang: 'zh-CN',
     title: '韩晨曦 · 具身智能',
-    description: '韩晨曦，清华大学硕士研究生，将于 2027 年 9 月在清华大学攻读博士学位。零次方机器人联合创始人，研究方向为具身智能。',
+    description: '韩晨曦，清华大学人工智能专业硕士研究生，零次方机器人联合创始人，研究方向为具身智能。',
     skip: '跳至正文',
     nav: { about: '关于', publications: '学术论文' },
     messageForm: {
@@ -220,7 +220,7 @@ export const copy = {
     schoolUrl: 'https://www.tsinghua.edu.cn/',
     founder: '联合创始人',
     vision: '让机器人在真实场景中，操作更准、更快，并持续进化。',
-    bio: '你好，我是韩晨曦，目前在<a href="https://www.tsinghua.edu.cn/">清华大学</a>读硕士，将于 2027 年 9 月在清华继续攻读博士学位。我是<a href="https://www.zerith.com/">零次方机器人（ZERITH）</a>联合创始人，研究方向是具身智能。我希望让机器人在真实场景中操作更准、更快，并通过持续学习不断进化。',
+    bio: '你好，我是韩晨曦，目前在<a href="https://www.tsinghua.edu.cn/">清华大学</a>人工智能专业读硕士。我是<a href="https://www.zerith.com/">零次方机器人（ZERITH）</a>联合创始人，研究方向是具身智能。我希望让机器人在真实场景中操作更准、更快，并通过持续学习不断进化。',
     interests: ['具身智能'],
     interestsLabel: '研究方向',
     portraitAlt: '韩晨曦',
