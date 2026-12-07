@@ -15,7 +15,7 @@ const structuredData = JSON.stringify({
   inLanguage: t.lang,
   mainEntity: {
     '@type': 'Person', name: profile.name, alternateName: profile.chineseName,
-    jobTitle: 'Ph.D. Student', affiliation: { '@type': 'CollegeOrUniversity', name: 'Tsinghua University' },
+    description: t.description, jobTitle: 'Co-founder of ZERITH',
     url: profile.url, image: `${profile.url}/assets/img/avatar.webp`,
     sameAs: [profile.scholar, profile.github, profile.twitter],
   },

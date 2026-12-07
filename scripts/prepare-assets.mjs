@@ -12,10 +12,11 @@ for (const preview of Object.values(cvPreviews)) {
     throw new Error(`CV preview is out of date: ${preview.pdf}. Run npm run cv:previews after editing a CV.`);
   }
 }
-const images = ['avatar', 'PRIOR', 'PMG', 'SERL_v2', 'SEWB', 'hair transplantation'];
+const images = ['avatar.png', 'PRIOR.png', 'PMG.png', 'SERL_v2.png', 'SEWB.png', 'hair transplantation.png', 'zerith-v25.jpg', 'esi.jpg', 'zerith-h1-1k.webp'];
 await mkdir(new URL('public/assets/img/', root), { recursive: true });
-for (const name of images) {
-  await sharp(fileURLToPath(new URL(`assets/img/${name}.png`, root)))
+for (const file of images) {
+  const name = file.replace(/\.[^.]+$/, '');
+  await sharp(fileURLToPath(new URL(`assets/img/${file}`, root)))
     .rotate()
     .resize({ width: name === 'avatar' ? 480 : 1200, withoutEnlargement: true })
     .webp({ quality: 88 })

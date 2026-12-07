@@ -75,7 +75,7 @@ h1 { font-size: clamp(44px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03
 .affiliation { margin-top: 14px; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .affiliation a { color: var(--text); }
 .affiliation a:hover { text-decoration: underline; }
-.dot-separator { margin: 0 9px; }
+.affiliation-role { display: block; font-size: .92em; }
 .bio { font-size: 17px; line-height: 1.85; max-width: 70ch; text-align: justify; text-align-last: start; text-wrap: wrap; hyphens: auto; hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; -webkit-hyphenate-limit-lines: 2; }
 .bio a { text-decoration: underline; text-decoration-color: var(--line); color: var(--accent); hyphens: none; }
 .bio a:hover { text-decoration-color: var(--accent); }

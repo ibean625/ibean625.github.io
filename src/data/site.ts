@@ -4,11 +4,14 @@ import publicationText from '../../_data/publications.yml?raw';
 
 export type Locale = 'en' | 'zh';
 type PublicationSource = {
+  id: PaperId;
   title: string;
   authors: string;
   conference_short: string;
   conference: string;
-  pdf: string;
+  pdf?: string;
+  dataset?: string;
+  code?: string;
   video?: string;
   image: string;
   page?: string;
@@ -37,7 +40,7 @@ export const copy = {
   en: {
     lang: 'en',
     title: 'Chenxi Han · Robot Learning',
-    description: 'Chenxi Han, Ph.D. student at Tsinghua University and co-founder of ZERITH. Research in reinforcement learning, manipulation models, and humanoid robots.',
+    description: 'Chenxi Han co-founded ZERITH and will start a Ph.D. at Tsinghua Shenzhen International Graduate School in September 2027. Research in robot learning and manipulation models.',
     skip: 'Skip to content',
     nav: { about: 'About', publications: 'Publications' },
     messageForm: {
@@ -99,11 +102,12 @@ export const copy = {
     menuClose: 'Close navigation',
     language: 'Choose language',
     eyebrow: 'Robot learning & embodied intelligence',
-    role: 'Ph.D. student',
-    school: 'Tsinghua University',
+    role: 'Ph.D. starts September 2027',
+    school: 'Tsinghua Shenzhen International Graduate School',
+    schoolUrl: 'https://www.sigs.tsinghua.edu.cn/en/',
     founder: 'Co-founder of',
     vision: 'Robots that act more precisely, work faster, and keep learning.',
-    bio: 'Hi there! I’m Chenxi Han, a Ph.D. student at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>. My research focuses on reinforcement learning, imitation learning, and manipulation models for humanoid robots. I am advised by Prof. Houde Liu at the <a href="https://www.sigs.tsinghua.edu.cn/lhd/list.htm">Tsinghua AI & Robot Lab</a> and co-founded <a href="https://zerith.ai/">ZERITH</a>, where I work on motion control and robot learning. I aim to enable robots to perform tasks more accurately and quickly in real-world settings while continually learning and improving.',
+    bio: 'Hi there! I’m Chenxi Han. I’ll start my Ph.D. at <a href="https://www.sigs.tsinghua.edu.cn/en/">Tsinghua Shenzhen International Graduate School</a> in September 2027. I co-founded <a href="https://www.zerith.com/">ZERITH</a> and work on reinforcement learning, imitation learning, and manipulation models for humanoid robots. I want robots to act more precisely and quickly in the real world and keep improving through learning.',
     interests: ['Reinforcement learning', 'Imitation learning', 'Manipulation models', 'Humanoid control'],
     interestsLabel: 'Research interests',
     portraitAlt: 'Chenxi Han',
@@ -121,9 +125,10 @@ export const copy = {
     openOriginal: 'Open original',
     videoError: 'This video could not be played here. You can open the original video instead.',
     publications: 'Publications',
-    publicationsIntro: 'Selected papers on robot learning, design, and control.',
+    publicationsIntro: 'Papers and datasets on robot learning, design, and control.',
     overview: 'Overview',
     code: 'Code',
+    dataset: 'Dataset',
     preprint: 'arXiv preprint',
     oral: 'Oral pitch',
     career: 'Experience & education',
@@ -146,7 +151,7 @@ export const copy = {
   zh: {
     lang: 'zh-CN',
     title: '韩晨曦 · 机器人学习',
-    description: '韩晨曦，清华大学博士研究生、零次方机器人联合创始人。研究方向为强化学习、操作模型与人形机器人控制。',
+    description: '韩晨曦，零次方机器人联合创始人，将于 2027 年 9 月入读清华大学深圳国际研究生院博士项目。研究方向为机器人学习与操作模型。',
     skip: '跳至正文',
     nav: { about: '关于', publications: '学术论文' },
     messageForm: {
@@ -208,11 +213,12 @@ export const copy = {
     menuClose: '收起导航',
     language: '选择语言',
     eyebrow: '机器人学习与具身智能',
-    role: '博士研究生',
-    school: '清华大学',
+    role: '博士项目，2027 年 9 月入学',
+    school: '清华大学深圳国际研究生院',
+    schoolUrl: 'https://www.sigs.tsinghua.edu.cn/',
     founder: '联合创始人',
     vision: '让机器人在真实场景中，操作更准、更快，并持续进化。',
-    bio: '你好，我是韩晨曦，<a href="https://www.tsinghua.edu.cn/">清华大学</a>博士研究生。我的研究方向是强化学习、模仿学习与人形机器人操作模型，在<a href="https://www.sigs.tsinghua.edu.cn/lhd/list.htm">清华大学 AI 与机器人实验室</a>师从刘厚德教授。我也是<a href="https://zerith.ai/">零次方机器人（ZERITH）</a>联合创始人，负责运动控制与机器人学习相关工作。我希望让机器人在真实场景中操作更准、更快，并通过持续学习不断进化。',
+    bio: '你好，我是韩晨曦，将于 2027 年 9 月入读<a href="https://www.sigs.tsinghua.edu.cn/">清华大学深圳国际研究生院</a>博士项目。我也是<a href="https://www.zerith.com/">零次方机器人（ZERITH）</a>联合创始人，研究方向包括强化学习、模仿学习与人形机器人操作模型。我希望让机器人在真实场景中操作更准、更快，并通过持续学习不断进化。',
     interests: ['强化学习', '模仿学习', '操作模型', '人形机器人控制'],
     interestsLabel: '研究方向',
     portraitAlt: '韩晨曦',
@@ -230,9 +236,10 @@ export const copy = {
     openOriginal: '查看原文件',
     videoError: '暂时无法播放此视频，可以打开原视频查看。',
     publications: '学术论文',
-    publicationsIntro: '围绕机器人学习、结构设计与运动控制的研究。',
+    publicationsIntro: '机器人学习、结构设计与运动控制相关论文和数据集。',
     overview: '研究概述',
     code: '代码',
+    dataset: '数据集',
     preprint: 'arXiv 预印本',
     oral: '口头报告',
     career: '工作与教育经历',
@@ -255,6 +262,18 @@ export const copy = {
 } as const;
 
 export const summaries = {
+  'zerith-v25': {
+    en: 'A video–action model that adapts a video generator to the robot’s visual domain before training the action policy.',
+    zh: '先让视频生成模型适应机器人的视觉环境，再训练动作策略，研究视频预测如何帮助机器人学习操作。',
+  },
+  esi: {
+    en: 'An embodied learning loop that uses shared experience to improve how a language model and a robot action policy work together.',
+    zh: '让语言模型与机器人操作策略从共同交互中学习，逐步改进推理、技能接口和动作执行。',
+  },
+  'zerith-h1-1k': {
+    en: 'About 1,129 hours of real-robot demonstrations across 356 task configurations, with three camera views, actions, states, and language annotations in LeRobot v3.0.',
+    zh: '约 1,129 小时 H1 真机示范，覆盖 356 种任务配置，包含三视角视频、动作、状态及语言标注，采用 LeRobot v3.0 格式。',
+  },
   prior: {
     en: 'Combining parameterized gait priors with terrain perception for natural, terrain-adaptive humanoid locomotion.',
     zh: '融合参数化步态先验与地形感知，让人形机器人在复杂地形中走得更自然、更稳健。',
@@ -279,39 +298,36 @@ export const summaries = {
 type PaperId = keyof typeof summaries;
 
 export const publications = source.main.map((paper) => {
-  const id: PaperId = paper.title.startsWith('PRIOR') ? 'prior' : paper.title.startsWith('PMG') ? 'pmg' : paper.title.startsWith('Structural') ? 'serl' : paper.title.startsWith('Safe') ? 'sewb' : 'fue';
   return {
     ...paper,
-    id,
     year: Number(paper.conference.match(/20\d{2}/)?.[0] ?? 2026),
-    image: paper.image.replace(/^\.\//, '/').replace(/\.png$/, '.webp'),
-    pdf: paper.pdf.replace(/^\.\//, '/'),
+    image: paper.image.replace(/^\.\//, '/').replace(/\.[^.]+$/, '.webp'),
+    pdf: paper.pdf?.replace(/^\.\//, '/'),
     video: paper.video?.replace(/^\.\//, '/'),
-    summary: summaries[id],
-    name: id === 'prior' ? 'PRIOR' : id === 'pmg' ? 'PMG' : id === 'serl' ? 'SERL' : '',
+    summary: summaries[paper.id],
   };
 }).sort((a, b) => b.year - a.year);
 
 export const career = {
   en: {
     experience: [
-      { title: 'Tsinghua AI & Robot Lab', role: 'Ph.D. researcher', period: '2024 — Present', description: 'Humanoid reference motion, whole-body control, and sim-to-real transfer.' },
+      { title: 'Tsinghua AI & Robot Lab', role: 'Researcher', period: '2024 — Present', description: 'Humanoid reference motion, whole-body control, and sim-to-real transfer.' },
       { title: 'ZERITH Robotics', role: 'Co-founder', period: '2024 — Present', description: 'Motion control, teleoperation, reinforcement learning, and manipulation models.' },
       { title: 'Shanghai University', role: 'Visiting researcher', period: '2023 — 2024', description: 'Humanoid robot design, control methods, and system validation.' },
     ],
     education: [
-      { title: 'Tsinghua University', role: 'Ph.D. student · Artificial Intelligence', period: '2024 — Present', description: 'Shenzhen International Graduate School · Advisor: Prof. Houde Liu' },
+      { title: 'Tsinghua Shenzhen International Graduate School', role: 'Ph.D. program', period: 'Starting September 2027' },
       { title: 'Harbin Institute of Technology, Shenzhen', role: 'B.Eng. · Robotics Engineering', period: '2020 — 2024', description: 'Advisors: Prof. Wenfu Xu and Prof. Jiaole Wang' },
     ],
   },
   zh: {
     experience: [
-      { title: '清华大学 AI 与机器人实验室', role: '博士研究生', period: '2024 — 至今', description: '拟人参考运动生成、全身运动控制与仿真到现实迁移。' },
+      { title: '清华大学 AI 与机器人实验室', role: '科研工作', period: '2024 — 至今', description: '拟人参考运动生成、全身运动控制与仿真到现实迁移。' },
       { title: '零次方机器人', role: '联合创始人', period: '2024 — 至今', description: '运动控制、遥操作、强化学习与机器人操作模型。' },
       { title: '上海大学', role: '访问学者', period: '2023 — 2024', description: '人形机器人结构设计、控制方法开发与系统验证。' },
     ],
     education: [
-      { title: '清华大学', role: '博士研究生 · 人工智能', period: '2024 — 至今', description: '深圳国际研究生院 · 导师：刘厚德教授' },
+      { title: '清华大学深圳国际研究生院', role: '博士项目', period: '2027 年 9 月入学' },
       { title: '哈尔滨工业大学（深圳）', role: '工学学士 · 机器人工程', period: '2020 — 2024', description: '导师：徐文福教授、王焦乐教授' },
     ],
   },

@@ -1,5 +1,36 @@
 main:
-  - title: "PRIOR: Perceptive Learning for Humanoid Locomotion with Reference Gait Priors"
+  - id: zerith-v25
+    title: "ZERITH V2.5: From Predictive Power to Policy Learnability"
+    authors: <strong>Chenxi Han</strong>, Ruby, Epoch, Orion, Luke, Bin, Dusk, Lyra, Cal, Alvin, Hubert, Alex, Jiahe Han, Tao Zhang, Hang Liu, Shoujie Li, Yizhe Li, Bokui Chen, Houde Liu, Guoping Pan, Yi Cheng
+    conference_short: arXiv
+    conference: arXiv preprint, 2026.
+    pdf: https://arxiv.org/pdf/2611.23746
+    arxiv: https://arxiv.org/abs/2611.23746
+    page: https://www.zerith.com/blog/zerith-2-5/
+    code: https://github.com/ZERITH-ZLab/ZERITH-V2.5
+    image: ./assets/img/zerith-v25.jpg
+
+  - id: esi
+    title: "ESI: An Embodied Self-Improvement Flywheel for LLM–VLA Agents"
+    authors: Yundi Cai, Zihan Wang, <strong>Chenxi Han</strong>, Yi Cheng, Houde Liu, Zilei Wang
+    conference_short: arXiv
+    conference: arXiv preprint, 2026.
+    pdf: https://arxiv.org/pdf/2611.18176
+    arxiv: https://arxiv.org/abs/2611.18176
+    page: https://www.zerith.com/blog/esi/
+    code: https://github.com/ZERITH-ZLab/ESI
+    image: ./assets/img/esi.jpg
+
+  - id: zerith-h1-1k
+    title: "Zerith-H1-1K: A Thousand-Hour Dataset for Real-World Robot Manipulation"
+    authors: ZERITH Robotics
+    conference_short: Dataset
+    conference: Dataset release, 2026.
+    dataset: https://huggingface.co/datasets/OpenZerith/Zerith-H1-1K
+    image: ./assets/img/zerith-h1-1k.webp
+
+  - id: prior
+    title: "PRIOR: Perceptive Learning for Humanoid Locomotion with Reference Gait Priors"
     authors: <strong>Chenxi Han*</strong>, Shilu He*, Yi Cheng, Linqi Ye, Houde Liu
     conference_short: arXiv
     conference: arXiv preprint, 2026.
@@ -10,7 +41,8 @@ main:
     image: ./assets/img/PRIOR.png
     arxiv: https://arxiv.org/abs/2603.18979
 
-  - title: "PMG: Parameterized Motion Generator for Human-like Locomotion Control"
+  - id: pmg
+    title: "PMG: Parameterized Motion Generator for Human-like Locomotion Control"
     authors: <strong>Chenxi Han*</strong>, Yuheng Min*, Zihao Huang, Ao Hong, Hang Liu, Yi Cheng, Houde Liu
     conference_short: ICRA 2026
     conference: IEEE International Conference on Robotics and Automation <strong>(ICRA)</strong>, 2026.
@@ -22,7 +54,8 @@ main:
     page: https://pmg-icra26.github.io/
     arxiv: https://arxiv.org/abs/2602.12656
 
-  - title: Structural Optimization of Lightweight Bipedal Robot via SERL
+  - id: serl
+    title: Structural Optimization of Lightweight Bipedal Robot via SERL
     authors: Yi Cheng*, <strong>Chenxi Han*</strong>, Yuheng Min, LinQi Ye, Houde Liu†, Hang Liu, Bin Liang
     conference_short: IROS 2024
     conference: IEEE/RSJ International Conference on Intelligent Robots and Systems <strong>(IROS)</strong>, 2024.
@@ -35,7 +68,8 @@ main:
     arxiv: https://arxiv.org/abs/2408.15632
     notes: Oral Pitch
 
-  - title: "Visual servoing-based pneumatic hair transplantation mechanism for robotic FUE surgery"
+  - id: fue
+    title: "Visual servoing-based pneumatic hair transplantation mechanism for robotic FUE surgery"
     authors: Fulin Jia, Shenghao Yang, <strong>Chenxi Han</strong>, Junye Li, Xuanru Han, Chao Zhang, Jiaole Wang†
     conference_short: BIRob
     conference: Biomimetic Intelligence and Robotics <strong>(BIRob)</strong>, 2023.
@@ -48,7 +82,8 @@ main:
     image: ./assets/img/hair transplantation.png
     notes: JCR Q1
 
-  - title: "Safe expeditious whole-body control of mobile manipulators for collision avoidance"
+  - id: sewb
+    title: "Safe expeditious whole-body control of mobile manipulators for collision avoidance"
     authors: Bingjie Chen, Yancong Wei, Rihao Liu, <strong>Chenxi Han</strong>, Houde Liu, Chongkun Xia, Liang Han, Bin Liang
     conference_short: BIRob
     conference: Biomimetic Intelligence and Robotics <strong>(BIRob)</strong>, 2025.

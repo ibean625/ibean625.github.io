@@ -14,7 +14,7 @@ const cv = profile.cv[locale];
   <section class="hero" id="about" aria-labelledby="hero-title">
     <div class="hero-identity">
       <h1 id="hero-title">{locale === 'zh' ? profile.chineseName : profile.name}</h1>
-      <p class="affiliation">{t.role}<span class="dot-separator">·</span><a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer">{t.school}</a></p>
+      <p class="affiliation"><a href={t.schoolUrl} target="_blank" rel="noopener noreferrer">{t.school}</a><span class="affiliation-role">{t.role}</span></p>
     </div>
     <figure class="portrait">
       <div class="portrait-frame"><img src="/assets/img/avatar.webp" width="400" height="500" alt={t.portraitAlt} fetchpriority="high" /></div>
@@ -41,8 +41,8 @@ const cv = profile.cv[locale];
       {publications.map((paper) => (
         <li class="publication" id={`paper-${paper.id}`}>
           <div class="publication-heading">
-            <div class="publication-meta"><span>{paper.year}</span><span aria-hidden="true">/</span><span>{paper.id === 'prior' ? t.preprint : paper.conference_short}</span>{paper.notes && <span class="publication-note">{paper.notes === 'Oral Pitch' ? t.oral : paper.notes}</span>}</div>
-            <h3><a href={paper.pdf} target="_blank" rel="noopener noreferrer">{paper.title}</a></h3>
+            <div class="publication-meta"><span>{paper.year}</span><span aria-hidden="true">/</span><span>{paper.dataset ? t.dataset : paper.conference_short === 'arXiv' ? t.preprint : paper.conference_short}</span>{paper.notes && <span class="publication-note">{paper.notes === 'Oral Pitch' ? t.oral : paper.notes}</span>}</div>
+            <h3><a href={paper.pdf ?? paper.dataset} target="_blank" rel="noopener noreferrer">{paper.title}</a></h3>
           </div>
           <div class="publication-media" data-paper-media data-title={paper.title} data-image={paper.image} data-video={paper.video}>
             <a class="publication-thumbnail" href={paper.image} target="_blank" rel="noopener noreferrer" data-open-figure aria-haspopup="dialog" aria-label={`${t.enlargeFigure}: ${paper.title}`}>
@@ -55,10 +55,12 @@ const cv = profile.cv[locale];
           <div class="publication-body">
             <p class="authors" set:html={paper.authors} />
             <div class="publication-actions">
-              <a href={paper.pdf} target="_blank" rel="noopener noreferrer">PDF<Icon name="external" /></a>
+              {paper.pdf && <a href={paper.pdf} target="_blank" rel="noopener noreferrer">PDF<Icon name="external" /></a>}
               {paper.page && <a href={paper.page} target="_blank" rel="noopener noreferrer">{t.project}<Icon name="external" /></a>}
               {paper.video && <a href={paper.video} target="_blank" rel="noopener noreferrer" data-open-video aria-haspopup="dialog">{t.video}<Icon name="play" /></a>}
               {paper.arxiv && paper.arxiv.includes('arxiv.org') && <a href={paper.arxiv} target="_blank" rel="noopener noreferrer">arXiv<Icon name="external" /></a>}
+              {paper.code && <a href={paper.code} target="_blank" rel="noopener noreferrer">{t.code}<Icon name="external" /></a>}
+              {paper.dataset && <a href={paper.dataset} target="_blank" rel="noopener noreferrer">Hugging Face<Icon name="external" /></a>}
               <details class="paper-summary"><summary>{t.overview}</summary><p>{paper.summary[locale]}</p></details>
             </div>
           </div>
