@@ -220,7 +220,7 @@ export const copy = {
     schoolUrl: 'https://www.tsinghua.edu.cn/',
     founder: '联合创始人',
     vision: '让机器人在真实场景中，操作更准、更快，并持续进化。',
-    bio: '你好，我是韩晨曦，目前在<a href="https://www.tsinghua.edu.cn/">清华大学</a>人工智能专业读硕士。我是<a href="https://www.zerith.com/">零次方机器人（ZERITH）</a>联合创始人，研究方向是具身智能。我希望让机器人在真实场景中操作更准、更快，并通过持续学习不断进化。',
+    bio: '你好，我是韩晨曦，目前在<a href="https://www.tsinghua.edu.cn/">清华大学</a>读硕士，之后将在清华继续攻读博士学位。我是<a href="https://www.zerith.com/">零次方机器人（ZERITH）</a>联合创始人，研究方向是具身智能。我希望让机器人在真实场景中操作更准、更快，并通过持续学习不断进化。',
     interests: ['具身智能'],
     interestsLabel: '研究方向',
     portraitAlt: '韩晨曦',
